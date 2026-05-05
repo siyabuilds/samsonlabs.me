@@ -49,7 +49,7 @@ enum PostStatus {
 model Topic {
   id          String   @id @default(cuid())
   
-  title       String
+  title       String   @unique
   description String?
   
   // Pipeline control
