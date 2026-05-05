@@ -26,6 +26,10 @@ model Post {
   // Metadata
   tags        String[]
   readingTime Int?
+
+  // Linking
+  topicId     String?
+  topic       Topic? @relation(fields: [topicId], references: [id])
   
   // Publishing state
   status      PostStatus @default(DRAFT)
@@ -40,4 +44,29 @@ enum PostStatus {
   DRAFT
   REVIEWED
   PUBLISHED
+}
+
+model Topic {
+  id          String   @id @default(cuid())
+  
+  title       String
+  description String?
+  
+  // Pipeline control
+  status      TopicStatus @default(PENDING)
+  
+  // Optional categorization
+  tags        String[]
+  
+  // Linking
+  posts       Post[]
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+enum TopicStatus {
+  PENDING
+  GENERATED
+  COMPLETED
 }
